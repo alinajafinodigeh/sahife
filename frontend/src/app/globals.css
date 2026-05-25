@@ -1,0 +1,167 @@
+/* 1. Import Tailwind */
+@import "tailwindcss";
+
+/* 2. Theme – only colors actually used in the project */
+@theme {
+  /* Primary & Secondary (used in headers, buttons, etc.) */
+  --color-primary: #002819;
+  --color-on-primary: #ffffff;
+  --color-secondary: #735c00;
+  --color-on-secondary: #ffffff;
+  --color-secondary-fixed: #ffe088;
+  --color-secondary-fixed-dim: #e9c349;
+
+  /* Surface / Background */
+  --color-surface: #fbfbe2;
+  --color-on-surface: #1b1d0e;
+  --color-surface-variant: #e4e4cc;
+  --color-on-surface-variant: #404943;
+  --color-outline: #717973;
+  --color-outline-variant: #c0c9c1;
+
+  /* Custom brand colors */
+  --color-green-deep: #0d3320;
+  --color-green-mid: #1a5c38;
+  --color-green-light: #2a8a52;
+  --color-green-pale: #e8f5ee;
+  --color-gold: #c9a84c;
+  --color-gold-light: #e8c96a;
+  --color-cream: #faf7f0;
+  --color-text-mid: #3a3a3a;
+  --color-text-light: #6b6b6b;
+
+  /* Spacing & radius */
+  --radius-DEFAULT: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 0.75rem;
+
+  --spacing-container-max: 1120px;
+  --spacing-gutter: 24px;
+  --spacing-margin-desktop: 64px;
+  --spacing-margin-mobile: 16px;
+
+  /* Font families – these are overridden by Next.js font variables */
+  --font-farsi: "Arad", system-ui, sans-serif;
+  --font-arabic: "Amiri", serif;
+  --font-nastaliq: "Noto Nastaliq Urdu", "Arad", serif;
+}
+
+/* 3. Base styles */
+@layer base {
+  body {
+    font-family: "Arad", sans-serif;
+    background-color: var(--color-cream);
+    color: var(--color-text-mid);
+    overflow-x: hidden;
+    margin: 0;
+    margin-top: 50px;
+    direction: rtl;
+    font-feature-settings: "ss01"; /* Persian numbers */
+  }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  .geo-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0l4 16 16 4-16 4-4 16-4-16-16-4 16-4 4-16z' fill='%23735c00' fill-opacity='0.05'/%3E%3C/svg%3E");
+  }
+  .dir-ltr {
+    direction: ltr;
+  }
+  input[type="range"] {
+    appearance: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #c9a84c;
+    cursor: pointer;
+  }
+}
+
+/* 4. Typography utilities */
+@layer utilities {
+  .text-headline-xl {
+    font-size: 48px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    font-family: "Arad", sans-serif;
+  }
+  .text-headline-lg {
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+  .text-headline-md {
+    font-size: 24px;
+    line-height: 1.4;
+    font-weight: 600;
+    font-family: "Arad", sans-serif;
+  }
+  .text-body-lg {
+    font-size: 18px;
+    line-height: 3.6;
+    font-weight: 400;
+    font-family: "Arad", sans-serif;
+  }
+  .text-body-md {
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+    font-family: "Arad", sans-serif;
+  }
+  .text-label-md {
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    font-family: "Arad", sans-serif;
+  }
+}
+
+/* 5. Component classes */
+@layer components {
+  .font-farsi {
+    font-family: "Arad", sans-serif;
+  }
+  .font-arabic {
+    font-family: "Amiri", "Arial", sans-serif;
+  }
+  .font-nastaliq {
+    font-family: var(--font-nastaliq);
+  }
+  .prayer-translation {
+    text-align: end;
+  }
+  aside {
+    scrollbar-width: none;
+  }
+}
+
+/* 6. Animations */
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.5);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.animate-wave {
+  animation: wave 0.8s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+/* 7. Prevent horizontal scroll */
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
